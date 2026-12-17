@@ -1,4 +1,5 @@
 # Niagaku
+**Demo:** [niagaku-eta.vercel.app](https://niagaku-eta.vercel.app)
 
 Web SaaS untuk UMKM Indonesia: isi data jualan, dapatkan **3 caption promosi siap tempel** (Instagram, WhatsApp, TikTok) dalam sekali generate.
 
