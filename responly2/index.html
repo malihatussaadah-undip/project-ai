@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responly — Research Participant Management Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- =========================================================
+       VIEW 1: LANDING PAGE
+  ========================================================== -->
+  <div id="view-landing" class="view-section">
+    <header class="landing-navbar">
+      <div class="container nav-inner">
+        <a href="#home" class="brand-logo" data-scroll="home">
+          <span class="brand-mark"><i data-lucide="sparkles"></i></span>
+          <span class="brand-text">Responly</span>
+        </a>
+
+        <nav class="nav-links" id="landing-nav-links">
+          <a href="#home" class="nav-link active" data-scroll="home">Home</a>
+          <a href="#features" class="nav-link" data-scroll="features">Features</a>
+          <a href="#how-it-works" class="nav-link" data-scroll="how-it-works">How It Works</a>
+          <a href="#pricing" class="nav-link" data-scroll="pricing">Pricing</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="btn btn-ghost" id="nav-login-btn">Log in</button>
+          <button type="button" class="btn btn-primary" id="nav-get-started-btn">Get Started</button>
+          <button type="button" class="icon-btn mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle Menu">
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-nav-drawer hidden" id="mobile-nav-drawer">
+        <a href="#home" class="mobile-nav-link" data-scroll="home">Home</a>
+        <a href="#features" class="mobile-nav-link" data-scroll="features">Features</a>
+        <a href="#how-it-works" class="mobile-nav-link" data-scroll="how-it-works">How It Works</a>
+        <a href="#pricing" class="mobile-nav-link" data-scroll="pricing">Pricing</a>
+        <div class="mobile-nav-cta">
+          <button type="button" class="btn btn-outline btn-full" id="mobile-login-btn">Log in</button>
+          <button type="button" class="btn btn-primary btn-full" id="mobile-get-started-btn">Get Started</button>
+        </div>
+      </div>
+    </header>
+
+    <section id="home" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span>Research Participant Management Platform · AI-Assisted</span>
+          </div>
+          <h1 class="hero-title">Find the Right Participants for Your Research.</h1>
+          <p class="hero-subtitle">
+            Responly memudahkan mahasiswa, dosen, dan peneliti menemukan responden kuesioner maupun narasumber wawancara sesuai kriteria spesifik—lengkap dengan asisten AI terintegrasi, pelacakan undangan, dan analitik pengumpulan data dalam satu workspace modern.
+          </p>
+          <div class="hero-cta">
+            <button type="button" class="btn btn-primary btn-lg" id="hero-get-started-btn">
+              <span>Get Started</span>
+              <i data-lucide="arrow-right"></i>
+            </button>
+            <button type="button" class="btn btn-outline btn-lg" id="hero-explore-btn">
+              <span>Explore Features</span>
+            </button>
+          </div>
+          <div class="hero-metrics">
+            <div class="hero-metric-item">
+              <strong>1.200+</strong>
+              <span>Verified Respondents</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="hero-metric-item">
+              <strong>94%</strong>
+              <span>Criteria Match Rate</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="hero-metric-item">
+              <strong>AI Copilot</strong>
+              <span>Smart Criteria &amp; Matching</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-preview">
+          <div class="preview-window">
+            <div class="preview-topbar">
+              <div class="window-dots"><span></span><span></span><span></span></div>
+              <div class="preview-url">app.responly.id/dashboard</div>
+              <span class="badge badge-soft-blue">Live Workspace</span>
+            </div>
+            <div class="preview-body">
+              <div class="preview-sidebar">
+                <div class="preview-nav-item active"><i data-lucide="layout-dashboard"></i> Overview</div>
+                <div class="preview-nav-item"><i data-lucide="folder-kanban"></i> My Research</div>
+                <div class="preview-nav-item"><i data-lucide="users"></i> Find Participants</div>
+                <div class="preview-nav-item"><i data-lucide="bar-chart-3"></i> Analytics</div>
+              </div>
+              <div class="preview-main">
+                <div class="preview-kpis">
+                  <div class="preview-kpi">
+                    <span>Active Projects</span>
+                    <strong>4</strong>
+                  </div>
+                  <div class="preview-kpi">
+                    <span>Matched Pool</span>
+                    <strong>142</strong>
+                  </div>
+                  <div class="preview-kpi">
+                    <span>Completion</span>
+                    <strong class="text-blue">86%</strong>
+                  </div>
+                </div>
+                <div class="preview-card-list">
+                  <div class="preview-participant-row">
+                    <div class="mini-avatar">AN</div>
+                    <div class="mini-info">
+                      <strong>Aulia Nirmala · 21 thn</strong>
+                      <span>Mahasiswa S1 · Yogyakarta · Teknologi &amp; AI</span>
+                    </div>
+                    <span class="badge badge-success">Completed</span>
+                  </div>
+                  <div class="preview-participant-row">
+                    <div class="mini-avatar blue">RP</div>
+                    <div class="mini-info">
+                      <strong>Raka Pratama · 29 thn</strong>
+                      <span>Product Analyst · Jakarta · E-Commerce</span>
+                    </div>
+                    <span class="badge badge-blue">Accepted</span>
+                  </div>
+                  <div class="preview-participant-row">
+                    <div class="mini-avatar navy">DS</div>
+                    <div class="mini-info">
+                      <strong>Dina Salsabila · 25 thn</strong>
+                      <span>Mahasiswa S2 · Bandung · Pendidikan</span>
+                    </div>
+                    <span class="badge badge-warning">Invited</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section-block section-tinted">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Features</span>
+          <h2 class="section-title">Semua yang dibutuhkan peneliti dalam satu platform</h2>
+          <p class="section-desc">
+            Dirancang khusus untuk mempercepat rekrutmen responden akademik maupun riset pasar secara terstruktur dan terukur.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon"><i data-lucide="sliders-horizontal"></i></div>
+            <h3>Smart Participant Filtering</h3>
+            <p>Saring calon responden berdasarkan usia, jenis kelamin, domisili, pendidikan/pekerjaan, serta kategori minat secara instan.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i data-lucide="bot"></i></div>
+            <h3>Responly AI Copilot (Embed)</h3>
+            <p>Asisten AI bawaan untuk membantu merumuskan kriteria responden, merekomendasikan kandidat terbaik, dan merangkum progres riset.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i data-lucide="folder-plus"></i></div>
+            <h3>Research Project Management</h3>
+            <p>Kelola proyek kuesioner maupun wawancara lengkap dengan target kuota, kriteria inklusi, deadline, dan status progres.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i data-lucide="send"></i></div>
+            <h3>One-Click Invitation Flow</h3>
+            <p>Undang calon responden langsung ke proyek penelitian Anda dan pantau status undangan dari Invited hingga Completed.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i data-lucide="line-chart"></i></div>
+            <h3>Real-Time Progress Analytics</h3>
+            <p>Visualisasikan pencapaian target responden, sebaran domisili, dan tingkat penyelesaian survei secara otomatis.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i data-lucide="shield-check"></i></div>
+            <h3>Structured Quota Control</h3>
+            <p>Cegah kelebihan kuota atau duplikasi responden dengan pemantauan status partisipasi per proyek yang rapi.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">How It Works</span>
+          <h2 class="section-title">Dari setup kriteria hingga data terkumpul dalam 4 langkah</h2>
+          <p class="section-desc">
+            Alur kerja sederhana agar Anda dapat fokus pada analisis penelitian, bukan mencari responden secara manual.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-number">01</span>
+            <h3>Buat Proyek &amp; Kriteria</h3>
+            <p>Tentukan judul, metode (Survey/Interview), target responden, deadline, atau minta bantuan Responly AI menyusun kriteria.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-number">02</span>
+            <h3>Temukan Responden Tepat</h3>
+            <p>Gunakan filter demografi, pekerjaan, domisili, dan minat atau tanyakan langsung ke AI Copilot untuk mencocokkan kandidat.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-number">03</span>
+            <h3>Kirim Undangan &amp; Kelola</h3>
+            <p>Kirim undangan ke proyek terkait dan perbarui status partisipasi (Invited, Accepted, Completed, Declined).</p>
+          </div>
+          <div class="step-card">
+            <span class="step-number">04</span>
+            <h3>Pantau Analitik Progres</h3>
+            <p>Evaluasi persentase pencapaian target dan distribusi demografi responden secara real-time di dashboard.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section-block section-tinted">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Pricing</span>
+          <h2 class="section-title">Paket fleksibel untuk skripsi, tesis, hingga tim riset</h2>
+          <p class="section-desc">
+            Mulai gratis untuk proyek perdana Anda dan tingkatkan kapasitas kapan saja sesuai kebutuhan penelitian.
+          </p>
+        </div>
+
+        <div class="pricing-grid" id="landing-pricing-grid">
+          <div class="pricing-card">
+            <div class="pricing-top">
+              <span class="plan-name">Free</span>
+              <p class="plan-tagline">Cocok untuk tugas kuliah atau riset awal individu.</p>
+              <div class="plan-price"><strong>Rp0</strong><span>/bulan</span></div>
+            </div>
+            <ul class="plan-features">
+              <li><i data-lucide="check"></i> Maksimal 1 proyek penelitian</li>
+              <li><i data-lucide="check"></i> Maksimal 20 responden</li>
+              <li><i data-lucide="check"></i> Filter pencarian responden dasar</li>
+              <li><i data-lucide="check"></i> Responly AI Assistant bawaan</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-full choose-plan-btn" data-plan="free">Choose Plan</button>
+          </div>
+
+          <div class="pricing-card featured">
+            <div class="popular-pill">Most Popular</div>
+            <div class="pricing-top">
+              <span class="plan-name">Pro</span>
+              <p class="plan-tagline">Ideal untuk mahasiswa tingkat akhir, tesis, dan peneliti aktif.</p>
+              <div class="plan-price"><strong>Rp29.000</strong><span>/bulan</span></div>
+            </div>
+            <ul class="plan-features">
+              <li><i data-lucide="check"></i> Maksimal 5 proyek penelitian</li>
+              <li><i data-lucide="check"></i> Maksimal 200 responden</li>
+              <li><i data-lucide="check"></i> Filter kriteria lengkap &amp; AI matching</li>
+              <li><i data-lucide="check"></i> Dashboard analitik &amp; distribusi</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-full choose-plan-btn" data-plan="pro">Choose Plan</button>
+          </div>
+
+          <div class="pricing-card">
+            <div class="pricing-top">
+              <span class="plan-name">Research Team</span>
+              <p class="plan-tagline">Untuk laboratorium kampus, dosen, dan tim riset kolaboratif.</p>
+              <div class="plan-price"><strong>Rp119.000</strong><span>/bulan</span></div>
+            </div>
+            <ul class="plan-features">
+              <li><i data-lucide="check"></i> Maksimal 15 proyek penelitian</li>
+              <li><i data-lucide="check"></i> Maksimal 1.000 responden</li>
+              <li><i data-lucide="check"></i> Semua fitur filter &amp; analitik lanjutan</li>
+              <li><i data-lucide="check"></i> Prioritas dukungan tim riset</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-full choose-plan-btn" data-plan="team">Choose Plan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="landing-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="brand-logo">
+            <span class="brand-mark"><i data-lucide="sparkles"></i></span>
+            <span class="brand-text">Responly</span>
+          </div>
+          <p>
+            Research Participant Management Platform untuk membantu mahasiswa, dosen, dan peneliti menemukan responden berkualitas secara cepat dan terstruktur.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <a href="#home" data-scroll="home">Home</a>
+          <a href="#features" data-scroll="features">Features</a>
+          <a href="#how-it-works" data-scroll="how-it-works">How It Works</a>
+          <a href="#pricing" data-scroll="pricing">Pricing</a>
+        </div>
+        <div class="footer-col">
+          <h4>Workspace</h4>
+          <button type="button" class="footer-link-btn" id="footer-login-btn">Sign In</button>
+          <button type="button" class="footer-link-btn" id="footer-register-btn">Create Account</button>
+          <button type="button" class="footer-link-btn" id="footer-demo-btn">Open Demo Dashboard</button>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 Responly — Research Participant Management Platform.</span>
+        <span>Built for academic &amp; user research workflows.</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       VIEW 2: AUTHENTICATION (LOGIN / REGISTER)
+  ========================================================== -->
+  <div id="view-auth" class="view-section hidden">
+    <div class="auth-layout">
+      <div class="auth-left-panel">
+        <button type="button" class="auth-back-btn" id="auth-back-landing-btn">
+          <i data-lucide="arrow-left"></i>
+          <span>Back to Responly</span>
+        </button>
+
+        <div class="auth-brand-block">
+          <div class="brand-logo white">
+            <span class="brand-mark"><i data-lucide="sparkles"></i></span>
+            <span class="brand-text">Responly</span>
+          </div>
+          <h2>Kelola riset &amp; rekrutmen responden dengan bantuan AI.</h2>
+          <p>
+            Temukan responden sesuai kriteria demografi, kelola undangan wawancara maupun survei, dan pantau progres pengumpulan data secara real-time.
+          </p>
+        </div>
+
+        <div class="auth-testimonial">
+          <p>"Responly memangkas waktu pencarian responden tesis saya dari 3 minggu menjadi hanya 4 hari, apalagi AI Assistant-nya langsung merekomendasikan kandidat paling cocok."</p>
+          <div class="auth-testimonial-author">
+            <div class="mini-avatar blue">NR</div>
+            <div>
+              <strong>Nadia Rahmawati</strong>
+              <span>Magister Psikologi · Universitas Indonesia</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-right-panel">
+        <div class="auth-card">
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab active" data-auth-mode="login" id="tab-login">Login</button>
+            <button type="button" class="auth-tab" data-auth-mode="register" id="tab-register">Register</button>
+          </div>
+
+          <div class="auth-header">
+            <h1 id="auth-title">Welcome back</h1>
+            <p id="auth-subtitle">Masuk ke akun peneliti Anda untuk mengelola proyek dan responden.</p>
+          </div>
+
+          <form id="auth-form" novalidate>
+            <div class="form-group hidden" id="auth-name-group">
+              <label for="auth-name">Nama Lengkap</label>
+              <input type="text" id="auth-name" placeholder="Contoh: Dr. Andi Wijaya" />
+              <span class="field-error" id="error-auth-name"></span>
+            </div>
+
+            <div class="form-group hidden" id="auth-institution-group">
+              <label for="auth-institution">Institusi / Afiliasi</label>
+              <input type="text" id="auth-institution" placeholder="Contoh: Universitas Gadjah Mada" />
+            </div>
+
+            <div class="form-group">
+              <label for="auth-email">Email</label>
+              <input type="email" id="auth-email" placeholder="nama@universitas.ac.id" required />
+              <span class="field-error" id="error-auth-email"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="auth-password">Password</label>
+              <div class="password-input-wrap">
+                <input type="password" id="auth-password" placeholder="Minimal 6 karakter" required />
+                <button type="button" class="password-toggle" id="toggle-password-btn" aria-label="Toggle Password">
+                  <i data-lucide="eye"></i>
+                </button>
+              </div>
+              <span class="field-error" id="error-auth-password"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full btn-lg" id="auth-submit-btn">Log in to Dashboard</button>
+          </form>
+
+          <div class="auth-divider"><span>atau</span></div>
+
+          <button type="button" class="btn btn-soft-blue btn-full" id="auth-demo-login-btn">
+            <i data-lucide="zap"></i>
+            <span>Masuk Cepat dengan Akun Demo Peneliti</span>
+          </button>
+
+          <p class="auth-switch-hint" id="auth-switch-hint">
+            Belum punya akun? <button type="button" class="inline-link" id="switch-to-register">Daftar sekarang</button>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VIEW 3: DASHBOARD APPLICATION
+  ========================================================== -->
+  <div id="view-dashboard" class="view-section hidden">
+    <div class="app-shell">
+      <div class="sidebar-overlay hidden" id="sidebar-overlay"></div>
+
+      <aside class="sidebar" id="app-sidebar">
+        <div class="sidebar-header">
+          <div class="brand-logo" id="sidebar-brand-btn" role="button" tabindex="0">
+            <span class="brand-mark"><i data-lucide="sparkles"></i></span>
+            <span class="brand-text">Responly</span>
+          </div>
+          <button type="button" class="icon-btn sidebar-close-btn" id="sidebar-close-btn" aria-label="Close Sidebar">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Dashboard Navigation">
+          <div class="nav-section-label">Workspace</div>
+          <button type="button" class="sidebar-link active" data-page="overview">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Overview</span>
+          </button>
+          <button type="button" class="sidebar-link" data-page="my-research">
+            <i data-lucide="folder-kanban"></i>
+            <span>My Research</span>
+            <span class="nav-count" id="sidebar-research-count">0</span>
+          </button>
+          <button type="button" class="sidebar-link" data-page="find-participants">
+            <i data-lucide="search"></i>
+            <span>Find Participants</span>
+          </button>
+          <button type="button" class="sidebar-link" data-page="my-participants">
+            <i data-lucide="users"></i>
+            <span>My Participants</span>
+            <span class="nav-count" id="sidebar-participants-count">0</span>
+          </button>
+          <button type="button" class="sidebar-link" data-page="analytics">
+            <i data-lucide="bar-chart-3"></i>
+            <span>Analytics</span>
+          </button>
+
+          <div class="nav-section-label">Account</div>
+          <button type="button" class="sidebar-link" data-page="settings">
+            <i data-lucide="settings"></i>
+            <span>Settings</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="plan-widget" id="sidebar-plan-widget">
+            <div class="plan-widget-top">
+              <span class="badge badge-blue" id="sidebar-plan-badge">Free Plan</span>
+              <button type="button" class="inline-link small" id="sidebar-upgrade-btn">Upgrade</button>
+            </div>
+            <div class="plan-usage-bar">
+              <div class="plan-usage-fill" id="sidebar-plan-progress" style="width: 40%;"></div>
+            </div>
+            <span class="plan-usage-text" id="sidebar-plan-usage">1 / 1 proyek · 8 / 20 responden</span>
+          </div>
+
+          <div class="user-card">
+            <div class="user-avatar" id="sidebar-user-avatar">DR</div>
+            <div class="user-meta">
+              <strong id="sidebar-user-name">Dr. Rendra Pratama</strong>
+              <span id="sidebar-user-email">rendra@responly.id</span>
+            </div>
+            <button type="button" class="icon-btn" id="logout-btn" title="Log out" aria-label="Log out">
+              <i data-lucide="log-out"></i>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button type="button" class="icon-btn mobile-sidebar-btn" id="mobile-sidebar-btn" aria-label="Open Menu">
+              <i data-lucide="menu"></i>
+            </button>
+            <div>
+              <h1 class="page-title" id="topbar-page-title">Overview</h1>
+              <p class="page-subtitle" id="topbar-page-subtitle">Ringkasan proyek penelitian dan progres responden Anda.</p>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <button type="button" class="btn btn-soft-blue btn-sm" id="topbar-ai-btn">
+              <i data-lucide="bot"></i>
+              <span>Ask AI</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="topbar-find-btn">
+              <i data-lucide="user-plus"></i>
+              <span>Find Participants</span>
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="topbar-create-research-btn">
+              <i data-lucide="plus"></i>
+              <span>Create New Research</span>
+            </button>
+          </div>
+        </header>
+
+        <main class="content-body">
+          <!-- OVERVIEW -->
+          <section id="page-overview" class="dashboard-page">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-head">
+                  <span>Total Research Projects</span>
+                  <div class="kpi-icon blue"><i data-lucide="folder-kanban"></i></div>
+                </div>
+                <strong class="kpi-value" id="kpi-total-projects">0</strong>
+                <span class="kpi-foot" id="kpi-projects-note">Semua proyek tersimpan</span>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-head">
+                  <span>Total Participants</span>
+                  <div class="kpi-icon indigo"><i data-lucide="users"></i></div>
+                </div>
+                <strong class="kpi-value" id="kpi-total-participants">0</strong>
+                <span class="kpi-foot" id="kpi-participants-note">Diundang &amp; berpartisipasi</span>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-head">
+                  <span>Active Research</span>
+                  <div class="kpi-icon sky"><i data-lucide="activity"></i></div>
+                </div>
+                <strong class="kpi-value" id="kpi-active-research">0</strong>
+                <span class="kpi-foot">Sedang berjalan saat ini</span>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-head">
+                  <span>Completed Surveys</span>
+                  <div class="kpi-icon green"><i data-lucide="check-circle-2"></i></div>
+                </div>
+                <strong class="kpi-value" id="kpi-completed-surveys">0</strong>
+                <span class="kpi-foot" id="kpi-completed-note">Proyek &amp; partisipasi selesai</span>
+              </div>
+            </div>
+
+            <div class="overview-grid">
+              <div class="card chart-card">
+                <div class="card-header">
+                  <div>
+                    <h3>Perkembangan Jumlah Responden</h3>
+                    <p>Akumulasi responden yang diundang &amp; menyelesaikan penelitian</p>
+                  </div>
+                  <span class="badge badge-soft-blue">Live Data</span>
+                </div>
+                <div class="chart-container" id="overview-growth-chart"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Aktivitas Terbaru</h3>
+                    <p>Log pembaruan proyek &amp; undangan responden</p>
+                  </div>
+                </div>
+                <div class="activity-list" id="overview-activity-list"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Proyek Penelitian Terbaru</h3>
+                  <p>Pantau progres kuota responden dan deadline proyek Anda</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" data-goto="my-research">
+                  <span>Kelola Semua</span>
+                  <i data-lucide="arrow-right"></i>
+                </button>
+              </div>
+              <div id="overview-recent-projects"></div>
+            </div>
+          </section>
+
+          <!-- MY RESEARCH -->
+          <section id="page-my-research" class="dashboard-page hidden">
+            <div class="toolbar-card">
+              <div class="search-box">
+                <i data-lucide="search"></i>
+                <input type="text" id="research-search-input" placeholder="Cari judul penelitian, kriteria, atau deskripsi..." />
+              </div>
+              <div class="toolbar-filters">
+                <select id="research-status-filter" class="select-input">
+                  <option value="all">Semua Status</option>
+                  <option value="Active">Active</option>
+                  <option value="Draft">Draft</option>
+                  <option value="Completed">Completed</option>
+                </select>
+                <select id="research-method-filter" class="select-input">
+                  <option value="all">Semua Metode</option>
+                  <option value="Survey">Survey</option>
+                  <option value="Interview">Interview</option>
+                </select>
+                <button type="button" class="btn btn-primary" id="btn-open-create-research">
+                  <i data-lucide="plus"></i>
+                  <span>Create New Research</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="research-list-container" class="research-grid"></div>
+          </section>
+
+          <!-- FIND PARTICIPANTS -->
+          <section id="page-find-participants" class="dashboard-page hidden">
+            <div class="card filter-panel">
+              <div class="filter-top-row">
+                <div class="search-box flex-1">
+                  <i data-lucide="search"></i>
+                  <input type="text" id="participant-search-input" placeholder="Cari nama responden, pekerjaan, domisili, atau minat..." />
+                </div>
+                <div class="active-project-selector">
+                  <label for="invite-target-project">Undang ke Proyek:</label>
+                  <select id="invite-target-project" class="select-input"></select>
+                </div>
+                <button type="button" class="btn btn-soft-blue btn-sm" id="btn-ai-match-participants">
+                  <i data-lucide="sparkles"></i>
+                  <span>AI Rekomendasi</span>
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" id="reset-participant-filters-btn">
+                  <i data-lucide="rotate-ccw"></i>
+                  <span>Reset Filter</span>
+                </button>
+              </div>
+
+              <div class="filter-selects-grid">
+                <div class="filter-item">
+                  <label for="filter-age">Usia</label>
+                  <select id="filter-age" class="select-input">
+                    <option value="all">Semua Usia</option>
+                    <option value="18-22">18 – 22 tahun</option>
+                    <option value="23-27">23 – 27 tahun</option>
+                    <option value="28-35">28 – 35 tahun</option>
+                    <option value="36+">36+ tahun</option>
+                  </select>
+                </div>
+                <div class="filter-item">
+                  <label for="filter-gender">Jenis Kelamin</label>
+                  <select id="filter-gender" class="select-input">
+                    <option value="all">Semua</option>
+                    <option value="Laki-laki">Laki-laki</option>
+                    <option value="Perempuan">Perempuan</option>
+                  </select>
+                </div>
+                <div class="filter-item">
+                  <label for="filter-domicile">Domisili</label>
+                  <select id="filter-domicile" class="select-input"><option value="all">Semua Domisili</option></select>
+                </div>
+                <div class="filter-item">
+                  <label for="filter-occupation">Pekerjaan / Pendidikan</label>
+                  <select id="filter-occupation" class="select-input"><option value="all">Semua Status</option></select>
+                </div>
+                <div class="filter-item">
+                  <label for="filter-interest">Minat / Kategori</label>
+                  <select id="filter-interest" class="select-input"><option value="all">Semua Kategori</option></select>
+                </div>
+              </div>
+
+              <div class="filter-results-bar">
+                <span id="participant-results-count">Menampilkan 0 calon responden</span>
+              </div>
+            </div>
+
+            <div id="participants-cards-grid" class="participants-grid"></div>
+          </section>
+
+          <!-- MY PARTICIPANTS -->
+          <section id="page-my-participants" class="dashboard-page hidden">
+            <div class="toolbar-card">
+              <div class="search-box">
+                <i data-lucide="search"></i>
+                <input type="text" id="my-participants-search" placeholder="Cari nama responden atau judul proyek..." />
+              </div>
+              <div class="toolbar-filters">
+                <select id="my-participants-status-filter" class="select-input">
+                  <option value="all">Semua Status</option>
+                  <option value="Invited">Invited</option>
+                  <option value="Accepted">Accepted</option>
+                  <option value="Completed">Completed</option>
+                  <option value="Declined">Declined</option>
+                </select>
+                <select id="my-participants-project-filter" class="select-input">
+                  <option value="all">Semua Proyek</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="card table-card">
+              <div id="my-participants-table-wrap"></div>
+            </div>
+          </section>
+
+          <!-- ANALYTICS -->
+          <section id="page-analytics" class="dashboard-page hidden">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-head">
+                  <span>Responden Terkumpul</span>
+                  <div class="kpi-icon blue"><i data-lucide="user-check"></i></div>
+                </div>
+                <strong class="kpi-value" id="an-collected-count">0</strong>
+                <span class="kpi-foot">Status Accepted &amp; Completed</span>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-head">
+                  <span>Target Responden</span>
+                  <div class="kpi-icon indigo"><i data-lucide="target"></i></div>
+                </div>
+                <strong class="kpi-value" id="an-target-count">0</strong>
+                <span class="kpi-foot">Akumulasi seluruh proyek</span>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-head">
+                  <span>Pencapaian Target</span>
+                  <div class="kpi-icon sky"><i data-lucide="percent"></i></div>
+                </div>
+                <strong class="kpi-value" id="an-achievement-pct">0%</strong>
+                <div class="mini-progress-track">
+                  <div class="mini-progress-fill" id="an-achievement-bar" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-head">
+                  <span>Completion Rate</span>
+                  <div class="kpi-icon green"><i data-lucide="award"></i></div>
+                </div>
+                <strong class="kpi-value" id="an-completion-rate">0%</strong>
+                <span class="kpi-foot" id="an-completion-detail">Dari total undangan terkirim</span>
+              </div>
+            </div>
+
+            <div class="analytics-grid">
+              <div class="card chart-card span-2">
+                <div class="card-header">
+                  <div>
+                    <h3>Tren Perkembangan Responden</h3>
+                    <p>Perbandingan undangan terkirim dan responden yang menyelesaikan riset</p>
+                  </div>
+                  <button type="button" class="btn btn-soft-blue btn-sm" id="btn-ai-summarize-analytics">
+                    <i data-lucide="sparkles"></i>
+                    <span>Ringkas dengan AI</span>
+                  </button>
+                </div>
+                <div class="chart-container" id="analytics-trend-chart"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Distribusi Domisili Responden</h3>
+                    <p>Sebaran lokasi responden pada proyek Anda</p>
+                  </div>
+                </div>
+                <div id="analytics-domicile-chart" class="breakdown-list"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Distribusi Kategori / Minat</h3>
+                    <p>Topik minat responden yang berpartisipasi</p>
+                  </div>
+                </div>
+                <div id="analytics-category-chart" class="breakdown-list"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Statistik Penyelesaian Penelitian</h3>
+                  <p>Rincian status partisipasi dan progres pencapaian target per proyek</p>
+                </div>
+              </div>
+              <div id="analytics-completion-stats"></div>
+            </div>
+          </section>
+
+          <!-- SETTINGS & PLANS -->
+          <section id="page-settings" class="dashboard-page hidden">
+            <div class="settings-grid">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Profil Peneliti</h3>
+                    <p>Informasi akun yang ditampilkan pada undangan dan proyek</p>
+                  </div>
+                </div>
+                <form id="settings-profile-form" class="form-stack">
+                  <div class="form-group">
+                    <label for="settings-name">Nama Lengkap</label>
+                    <input type="text" id="settings-name" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="settings-email">Email</label>
+                    <input type="email" id="settings-email" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="settings-institution">Institusi / Organisasi</label>
+                    <input type="text" id="settings-institution" placeholder="Universitas / Lembaga Riset" />
+                  </div>
+                  <button type="submit" class="btn btn-primary">Simpan Perubahan Profil</button>
+                </form>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Paket &amp; Kuota Workspace</h3>
+                    <p>Pantau batas proyek dan responden sesuai paket aktif Anda</p>
+                  </div>
+                  <span class="badge badge-blue" id="settings-active-plan-badge">Free</span>
+                </div>
+                <div class="quota-overview" id="settings-quota-overview"></div>
+                <div class="settings-divider"></div>
+                <div class="danger-zone">
+                  <div>
+                    <strong>Reset Data Simulasi</strong>
+                    <p>Kembalikan seluruh proyek, undangan, dan profil ke data awal demo.</p>
+                  </div>
+                  <button type="button" class="btn btn-outline-danger btn-sm" id="btn-reset-demo-data">Reset Demo Data</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Pilih atau Upgrade Paket</h3>
+                  <p>Simulasi pemilihan paket langganan Responly (tanpa pembayaran nyata)</p>
+                </div>
+              </div>
+              <div class="pricing-grid compact" id="dashboard-pricing-grid"></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       EMBEDDED RESPONLY AI ASSISTANT WIDGET (Floating)
+  ========================================================== -->
+  <div class="ai-embed-root" id="ai-embed-root">
+    <!-- Floating Trigger Button -->
+    <button type="button" class="ai-fab" id="ai-fab-btn" aria-label="Buka Responly AI Assistant">
+      <span class="ai-fab-icon"><i data-lucide="sparkles"></i></span>
+      <span class="ai-fab-label">Responly AI</span>
+      <span class="ai-fab-dot" aria-hidden="true"></span>
+    </button>
+
+    <!-- Chat Widget Panel -->
+    <section class="ai-panel hidden" id="ai-panel" aria-label="Responly AI Research Assistant">
+      <header class="ai-panel-header">
+        <div class="ai-panel-title-wrap">
+          <div class="ai-avatar-badge"><i data-lucide="bot"></i></div>
+          <div>
+            <div class="ai-title-row">
+              <h3>Responly AI</h3>
+              <span class="ai-mode-pill" id="ai-mode-pill">Prototype AI</span>
+            </div>
+            <p>Asisten kriteria riset, rekomendasi responden &amp; analitik</p>
+          </div>
+        </div>
+        <div class="ai-header-actions">
+          <button type="button" class="icon-btn ai-header-btn" id="ai-clear-chat-btn" title="Bersihkan Percakapan">
+            <i data-lucide="rotate-ccw"></i>
+          </button>
+          <button type="button" class="icon-btn ai-header-btn" id="ai-close-btn" title="Tutup">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Messages Feed -->
+      <div class="ai-messages" id="ai-messages-list"></div>
+
+      <!-- Quick Prompt Suggestions -->
+      <div class="ai-quick-prompts" id="ai-quick-prompts">
+        <button type="button" class="ai-chip" data-ai-prompt="Rekomendasikan responden untuk proyek aktif saya">
+          Rekomendasi responden
+        </button>
+        <button type="button" class="ai-chip" data-ai-prompt="Buatkan draf kriteria dan ide proyek penelitian baru">
+          Susun kriteria riset
+        </button>
+        <button type="button" class="ai-chip" data-ai-prompt="Ringkas progres pengumpulan data penelitian saya">
+          Ringkas progres
+        </button>
+      </div>
+
+      <!-- Composer -->
+      <form class="ai-composer" id="ai-chat-form">
+        <button type="button" class="icon-btn ai-mic-btn" id="ai-mic-btn" title="Bicara dengan AI (Speech-to-Text)">
+          <i data-lucide="mic"></i>
+        </button>
+        <input
+          type="text"
+          id="ai-chat-input"
+          placeholder="Tanya kriteria, cari responden, atau ringkas riset..."
+          autocomplete="off"
+        />
+        <button type="submit" class="ai-send-btn" id="ai-send-btn" aria-label="Kirim pesan">
+          <i data-lucide="send"></i>
+        </button>
+      </form>
+    </section>
+  </div>
+
+  <!-- =========================================================
+       MODALS
+  ========================================================== -->
+  <div class="modal-backdrop hidden" id="research-modal">
+    <div class="modal-dialog modal-lg" role="dialog" aria-modal="true" aria-labelledby="research-modal-title">
+      <div class="modal-header">
+        <div>
+          <h2 id="research-modal-title">Create New Research</h2>
+          <p>Lengkapi detail proyek penelitian dan kriteria responden yang Anda butuhkan.</p>
+        </div>
+        <button type="button" class="icon-btn modal-close" data-close-modal="research-modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <form id="research-form" class="modal-body">
+        <input type="hidden" id="research-id" />
+
+        <div class="ai-modal-helper-bar">
+          <span>Butuh inspirasi kriteria atau deskripsi penelitian?</span>
+          <button type="button" class="btn btn-soft-blue btn-sm" id="btn-ai-autofill-research">
+            <i data-lucide="sparkles"></i>
+            <span>Bantu Isi dengan AI</span>
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label for="research-title">Judul Penelitian <span class="req">*</span></label>
+          <input type="text" id="research-title" placeholder="Contoh: Pengaruh AI Assistant terhadap Produktivitas Mahasiswa" required />
+        </div>
+
+        <div class="form-group">
+          <label for="research-description">Deskripsi Penelitian <span class="req">*</span></label>
+          <textarea id="research-description" rows="3" placeholder="Jelaskan tujuan singkat, estimasi durasi pengisian/wawancara, dan konteks riset..." required></textarea>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="research-method">Metode Penelitian <span class="req">*</span></label>
+            <select id="research-method" required>
+              <option value="Survey">Survey (Kuesioner Online)</option>
+              <option value="Interview">Interview (Wawancara Mendalam)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="research-target">Jumlah Responden Dibutuhkan <span class="req">*</span></label>
+            <input type="number" id="research-target" min="1" max="1000" placeholder="Contoh: 30" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="research-criteria">Kriteria Responden <span class="req">*</span></label>
+          <input type="text" id="research-criteria" placeholder="Contoh: Usia 19-25 tahun, Mahasiswa S1/S2, pengguna aktif e-learning" required />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="research-deadline">Deadline Penelitian <span class="req">*</span></label>
+            <input type="date" id="research-deadline" required />
+          </div>
+          <div class="form-group">
+            <label for="research-status">Status Proyek <span class="req">*</span></label>
+            <select id="research-status" required>
+              <option value="Active">Active</option>
+              <option value="Draft">Draft</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="research-modal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="research-save-btn">Simpan Proyek</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="participant-profile-modal">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="profile-modal-title">Profil Calon Responden</h2>
+        <button type="button" class="icon-btn modal-close" data-close-modal="participant-profile-modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="participant-profile-body"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="invite-modal">
+    <div class="modal-dialog modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2>Undang Responden</h2>
+        <button type="button" class="icon-btn modal-close" data-close-modal="invite-modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <form id="invite-form" class="modal-body">
+        <input type="hidden" id="invite-participant-id" />
+        <div class="invite-recipient-box" id="invite-recipient-preview"></div>
+        <div class="form-group">
+          <label for="invite-project-select">Pilih Proyek Penelitian</label>
+          <select id="invite-project-select" required></select>
+        </div>
+        <div class="form-group">
+          <label for="invite-note">Catatan Undangan (Opsional)</label>
+          <textarea id="invite-note" rows="2" placeholder="Contoh: Estimasi pengisian 5 menit, tersedia kompensasi e-wallet."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="invite-modal">Batal</button>
+          <button type="submit" class="btn btn-primary">Kirim Undangan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="plan-modal">
+    <div class="modal-dialog modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2>Konfirmasi Pilihan Paket</h2>
+        <button type="button" class="icon-btn modal-close" data-close-modal="plan-modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="plan-modal-body"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="confirm-modal">
+    <div class="modal-dialog modal-xs" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="confirm-modal-title">Konfirmasi</h2>
+        <button type="button" class="icon-btn modal-close" data-close-modal="confirm-modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-modal-message" class="confirm-text"></p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="confirm-modal">Batal</button>
+          <button type="button" class="btn btn-danger" id="confirm-modal-ok-btn">Ya, Lanjutkan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
