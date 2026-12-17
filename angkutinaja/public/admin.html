@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin – Angkutinaja</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="admin.js"></script>
+</head>
+<body>
+  <header class="kepala">
+    <div class="wadah kepala__isi">
+      <a class="merek" href="/">Angkutinaja</a>
+      <nav aria-label="Navigasi utama">
+        <ul class="nav"><li><a href="#bagian-pesanan">Pesanan</a></li><li><a href="#bagian-pengguna">Pengguna &amp; peran</a></li></ul>
+        <ul class="nav nav--akun" id="nav-akun" aria-label="Akun"></ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="bagian">
+    <div class="wadah">
+      <h1>Admin</h1>
+      <p id="pesan" class="pesan" role="alert" hidden></p>
+
+      <div id="isi-admin" hidden>
+        <section id="bagian-pesanan" aria-labelledby="judul-pesanan">
+          <h2 id="judul-pesanan">Pesanan</h2>
+          <form id="form-filter" class="form baris-aksi">
+            <p class="isian">
+              <label for="filter-status">Status</label>
+              <select id="filter-status" name="status">
+                <option value="">Semua</option>
+                <option value="lunas">Bayar muka lunas</option>
+                <option value="menunggu">Menunggu pembayaran</option>
+                <option value="selesai">Selesai</option>
+                <option value="gagal">Pembayaran gagal</option>
+                <option value="dibatalkan">Dibatalkan</option>
+              </select>
+            </p>
+          </form>
+          <p id="ringkasan-admin" class="petunjuk"></p>
+          <ul id="daftar-pesanan" class="daftar-kartu"></ul>
+        </section>
+
+        <section id="bagian-pengguna" class="bagian-admin" aria-labelledby="judul-pengguna">
+          <h2 id="judul-pengguna">Pengguna &amp; peran</h2>
+          <p class="petunjuk">Orangnya daftar dulu di website, lalu ubah perannya di sini. Mitra melihat tugas angkut miliknya di halaman "Tugas saya".</p>
+          <form id="form-peran" class="form" novalidate>
+            <fieldset>
+              <legend>Ubah peran akun</legend>
+              <div class="kolom">
+                <p class="isian">
+                  <label for="peran-email">Email akun</label>
+                  <input id="peran-email" name="email" type="email" required maxlength="254">
+                </p>
+                <p class="isian">
+                  <label for="peran-peran">Peran</label>
+                  <select id="peran-peran" name="peran">
+                    <option value="mitra">Mitra</option>
+                    <option value="admin">Admin</option>
+                    <option value="pelanggan">Pelanggan</option>
+                  </select>
+                </p>
+                <p class="isian" id="isian-persen">
+                  <label for="peran-persen">Bagi hasil mitra (%) <span class="opsional">(kosong = default)</span></label>
+                  <input id="peran-persen" name="mitra_persen" type="number" min="0" max="100" step="1" inputmode="numeric">
+                </p>
+              </div>
+              <button type="submit" class="tombol tombol--utama">Simpan peran</button>
+            </fieldset>
+          </form>
+          <form id="form-cari" class="form baris-aksi" role="search">
+            <p class="isian">
+              <label for="cari-email">Cari email</label>
+              <input id="cari-email" name="q" type="search" maxlength="100">
+            </p>
+            <button type="submit" class="tombol tombol--garis">Cari</button>
+          </form>
+          <ul id="daftar-pengguna" class="daftar-kartu"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

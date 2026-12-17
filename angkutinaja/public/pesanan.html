@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pesanan saya – Angkutinaja</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="pesanan.js"></script>
+</head>
+<body>
+  <header class="kepala">
+    <div class="wadah kepala__isi">
+      <a class="merek" href="/">Angkutinaja</a>
+      <nav aria-label="Navigasi utama">
+        <ul class="nav"><li><a href="/#pesan">Pesan baru</a></li></ul>
+        <ul class="nav nav--akun" id="nav-akun" aria-label="Akun"></ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="bagian">
+    <div class="wadah wadah--sempit">
+      <h1>Pesanan saya</h1>
+      <p id="pesan" class="pesan" role="alert" hidden></p>
+      <p id="memuat" class="petunjuk">Memuat pesanan…</p>
+      <p id="kosong" hidden>Belum ada pesanan. <a href="/#pesan">Buat pesanan pertamamu</a>.</p>
+      <ul id="daftar" class="daftar-kartu"></ul>
+    </div>
+  </main>
+
+  <template id="tpl-kartu">
+    <li class="kartu">
+      <div class="kartu__kepala">
+        <span class="kode kode--kecil"></span>
+        <span class="slot-status"></span>
+      </div>
+      <dl class="detail"></dl>
+      <div class="baris-aksi"></div>
+    </li>
+  </template>
+</body>
+</html>

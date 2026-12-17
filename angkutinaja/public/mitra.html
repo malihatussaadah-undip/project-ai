@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tugas saya – Angkutinaja</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="mitra.js"></script>
+</head>
+<body>
+  <header class="kepala">
+    <div class="wadah kepala__isi">
+      <a class="merek" href="/">Angkutinaja</a>
+      <nav aria-label="Navigasi utama">
+        <ul class="nav nav--akun" id="nav-akun" aria-label="Akun"></ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="bagian">
+    <div class="wadah wadah--sempit">
+      <h1>Tugas angkut saya</h1>
+      <p id="pesan" class="pesan" role="alert" hidden></p>
+      <p id="memuat" class="petunjuk">Memuat tugas…</p>
+      <p id="kosong" hidden>Belum ada tugas. Admin akan menugaskan pesanan yang sudah dibayar ke kamu.</p>
+      <ul id="daftar" class="daftar-kartu"></ul>
+    </div>
+  </main>
+</body>
+</html>

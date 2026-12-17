@@ -1,0 +1,7 @@
+{
+  "_catatan": "RAHASIA ADMIN. File ini tidak ada di folder public/ sehingga tidak bisa diakses pelanggan. Daftar mitra sekarang disimpan di Supabase (profil berperan 'mitra', diatur dari /admin.html). Persen di sini dipakai kalau mitra belum punya persen sendiri. TODO: pastikan persentase bagi hasil.",
+  "bagi_hasil_default": {
+    "mitra_persen": 70,
+    "pemilik_persen": 30
+  }
+}

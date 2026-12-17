@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk – Angkutinaja</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="masuk.js"></script>
+</head>
+<body>
+  <header class="kepala">
+    <div class="wadah kepala__isi">
+      <a class="merek" href="/">Angkutinaja</a>
+      <nav aria-label="Navigasi utama">
+        <ul class="nav"><li><a href="/#harga">Harga</a></li><li><a href="/#pesan">Form Pesan</a></li></ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="bagian">
+    <div class="wadah wadah--kecil">
+      <h1 id="judul">Masuk</h1>
+
+      <p id="pesan" class="pesan" role="alert" hidden></p>
+
+      <section id="sudah-masuk" hidden>
+        <p id="teks-sudah-masuk"></p>
+        <a id="lanjut-sudah-masuk" class="tombol tombol--utama tombol--penuh" href="/">Lanjutkan</a>
+        <button type="button" id="tombol-keluar" class="tombol tombol--garis tombol--penuh">Keluar</button>
+      </section>
+
+      <div id="area-form">
+        <div class="tab" role="tablist" aria-label="Masuk atau daftar">
+          <button type="button" role="tab" id="tab-masuk" aria-controls="form-masuk" aria-selected="true">Masuk</button>
+          <button type="button" role="tab" id="tab-daftar" aria-controls="form-daftar" aria-selected="false">Daftar akun baru</button>
+        </div>
+
+        <form id="form-masuk" class="form" role="tabpanel" aria-labelledby="tab-masuk" novalidate>
+          <p class="isian">
+            <label for="masuk-email">Email</label>
+            <input id="masuk-email" name="email" type="email" autocomplete="email" required maxlength="254">
+          </p>
+          <p class="isian">
+            <label for="masuk-sandi">Kata sandi</label>
+            <input id="masuk-sandi" name="sandi" type="password" autocomplete="current-password" required maxlength="72">
+          </p>
+          <button type="submit" class="tombol tombol--utama tombol--penuh">Masuk</button>
+        </form>
+
+        <form id="form-daftar" class="form" role="tabpanel" aria-labelledby="tab-daftar" novalidate hidden>
+          <p class="isian">
+            <label for="daftar-nama">Nama</label>
+            <input id="daftar-nama" name="nama" type="text" autocomplete="name" required minlength="2" maxlength="60">
+          </p>
+          <p class="isian">
+            <label for="daftar-wa">Nomor WhatsApp</label>
+            <input id="daftar-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required placeholder="08xxxxxxxxxx" pattern="(\+?62|0)8[0-9\s\-]{7,15}">
+          </p>
+          <p class="isian">
+            <label for="daftar-email">Email</label>
+            <input id="daftar-email" name="email" type="email" autocomplete="email" required maxlength="254">
+          </p>
+          <p class="isian">
+            <label for="daftar-sandi">Kata sandi <span class="opsional">(minimal 8 karakter)</span></label>
+            <input id="daftar-sandi" name="sandi" type="password" autocomplete="new-password" required minlength="8" maxlength="72">
+          </p>
+          <button type="submit" class="tombol tombol--utama tombol--penuh">Daftar</button>
+          <p class="petunjuk">Data akun disimpan di Supabase. Kata sandi tidak pernah kami lihat.</p>
+        </form>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
