@@ -31,15 +31,106 @@
 
   <main>
     <section id="beranda" class="pembuka" aria-labelledby="judul-utama">
+      <div class="wadah pembuka__isi">
+        <div class="pembuka__teks">
+          <p class="label-atas">Jasa angkut pindahan kos · Kota Semarang</p>
+          <h1 id="judul-utama">Pindahan kos di Semarang, <span class="sorot">harga jelas</span> sebelum bayar</h1>
+          <p class="pembuka__lead">Mobil bak + tenaga angkut. Isi alamat, pilih ukuran barang, lihat totalnya, lalu bayar muka. Daftar sekali, semua pesananmu tersimpan.</p>
+          <div class="pembuka__aksi">
+            <a class="tombol tombol--utama tombol--besar" href="#pesan">Pesan Sekarang</a>
+            <a class="tombol tombol--garis tombol--besar" href="#harga">Lihat harga</a>
+          </div>
+          <ul class="poin-cepat">
+            <li>Rincian harga sebelum bayar</li>
+            <li>Bayar muka, sisanya saat sampai</li>
+            <li>QRIS · VA · e-wallet</li>
+          </ul>
+        </div>
+        <div class="pembuka__gambar" aria-hidden="true">
+          <svg class="ilustrasi" viewBox="0 0 520 330" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <circle cx="380" cy="120" r="96" fill="#ffe2ad"/>
+            <g fill="#cfe6dc">
+              <rect x="20" y="150" width="46" height="122" rx="4"/>
+              <rect x="74" y="118" width="38" height="154" rx="4"/>
+              <rect x="430" y="140" width="40" height="132" rx="4"/>
+              <rect x="476" y="176" width="34" height="96" rx="4"/>
+            </g>
+            <g fill="#ffffff" opacity=".7">
+              <rect x="30" y="164" width="10" height="10"/><rect x="48" y="164" width="10" height="10"/>
+              <rect x="30" y="184" width="10" height="10"/><rect x="84" y="132" width="10" height="10"/>
+              <rect x="84" y="152" width="10" height="10"/><rect x="440" y="154" width="10" height="10"/>
+              <rect x="456" y="154" width="10" height="10"/><rect x="440" y="174" width="10" height="10"/>
+            </g>
+            <g class="awan">
+              <ellipse cx="150" cy="58" rx="38" ry="14" fill="#ffffff"/>
+              <ellipse cx="176" cy="50" rx="24" ry="14" fill="#ffffff"/>
+            </g>
+            <rect x="0" y="272" width="520" height="58" fill="#36403b"/>
+            <line class="garis-jalan" x1="0" y1="301" x2="520" y2="301" stroke="#f4f1e8" stroke-width="5" stroke-dasharray="26 18"/>
+            <g class="angin" stroke="#0b6e4f" stroke-width="5" stroke-linecap="round" opacity=".35">
+              <line x1="12" y1="196" x2="52" y2="196"/>
+              <line x1="24" y1="218" x2="56" y2="218"/>
+              <line x1="6" y1="240" x2="44" y2="240"/>
+            </g>
+            <g class="truk">
+              <rect x="104" y="66" width="60" height="50" rx="3" fill="#f2b45a" stroke="#c98a32" stroke-width="3"/>
+              <rect x="130" y="66" width="8" height="50" fill="#f8d79e"/>
+              <rect x="90" y="114" width="80" height="68" rx="3" fill="#e9a146" stroke="#c4802b" stroke-width="3"/>
+              <rect x="124" y="114" width="10" height="68" fill="#f6cf8f"/>
+              <rect x="176" y="128" width="68" height="54" rx="3" fill="#f2b45a" stroke="#c98a32" stroke-width="3"/>
+              <rect x="204" y="128" width="9" height="54" fill="#f8d79e"/>
+              <rect x="250" y="142" width="66" height="40" rx="20" fill="#8fc1e3" stroke="#5f9bc4" stroke-width="3"/>
+              <path d="M266 142 v40 M300 142 v40" stroke="#5f9bc4" stroke-width="3"/>
+              <rect x="74" y="182" width="252" height="50" rx="6" fill="#0b6e4f"/>
+              <text x="200" y="215" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#ffffff">angkutinaja</text>
+              <path d="M326 232 V146 Q326 132 340 132 H394 Q406 132 414 144 L442 186 Q448 194 448 206 V232 Z" fill="#0e8460"/>
+              <path d="M340 146 H390 L414 182 H340 Z" fill="#d4f1e6"/>
+              <rect x="366" y="196" width="22" height="5" rx="2" fill="#08523b"/>
+              <rect x="440" y="210" width="16" height="16" rx="3" fill="#ffd166"/>
+              <rect x="62" y="228" width="400" height="14" rx="5" fill="#1d2420"/>
+              <g class="roda">
+                <circle cx="136" cy="250" r="27" fill="#1d2420"/>
+                <circle cx="136" cy="250" r="12" fill="#d5dcd8"/>
+                <circle cx="392" cy="250" r="27" fill="#1d2420"/>
+                <circle cx="392" cy="250" r="12" fill="#d5dcd8"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="keunggulan" aria-labelledby="judul-keunggulan">
       <div class="wadah">
-        <h1 id="judul-utama">Pindahan kos di Semarang, harga jelas sebelum bayar</h1>
-        <p>Mobil bak + tenaga angkut. Isi alamat, pilih ukuran barang, lihat totalnya, lalu bayar muka. Daftar sekali, semua pesananmu tersimpan.</p>
-        <a class="tombol tombol--utama" href="#pesan">Pesan Sekarang</a>
+        <h2 id="judul-keunggulan" class="tersembunyi">Kenapa Angkutinaja</h2>
+        <ul class="grid-keunggulan">
+          <li>
+            <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></span>
+            <h3>Harga transparan</h3>
+            <p>Rincian biaya tampil sebelum bayar. Tidak ada biaya kejutan.</p>
+          </li>
+          <li>
+            <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 7h11v9H2zM13 10h4l4 4v2h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
+            <h3>Mobil bak + tim angkut</h3>
+            <p>Bisa tambah tenaga angkut untuk kasur, lemari, dan kos di lantai atas.</p>
+          </li>
+          <li>
+            <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
+            <h3>Bayar online aman</h3>
+            <p>QRIS, virtual account, dan e-wallet lewat Midtrans.</p>
+          </li>
+          <li>
+            <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+            <h3>Kenal Semarang</h3>
+            <p>Dari Tembalang, Banyumanik, Gunungpati, sampai Mijen.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
     <section id="harga" class="bagian" aria-labelledby="judul-harga">
       <div class="wadah">
+        <p class="label-atas">Tanpa biaya kejutan</p>
         <h2 id="judul-harga">Harga</h2>
         <p>Harga per trip = harga dasar ukuran + biaya jarak + tenaga angkut (opsional) + lantai tanpa lift (opsional).</p>
         <div class="tabel-gulir">
@@ -61,6 +152,7 @@
 
     <section id="cara-pesan" class="bagian bagian--abu" aria-labelledby="judul-cara">
       <div class="wadah">
+        <p class="label-atas">3 langkah, beres</p>
         <h2 id="judul-cara">Cara Pesan</h2>
         <ol class="langkah">
           <li><strong>Masuk &amp; isi form.</strong> Daftar atau masuk dengan email, lalu isi alamat asal dan tujuan (sebutkan kecamatan), jadwal, dan ukuran barang.</li>
@@ -72,6 +164,7 @@
 
     <section id="pesan" class="bagian" aria-labelledby="judul-pesan">
       <div class="wadah wadah--sempit">
+        <p class="label-atas">Kardus siap? Yuk pesan</p>
         <h2 id="judul-pesan">Form Pesan</h2>
 
         <p id="info-akun" class="pesan pesan--info" hidden></p>
@@ -177,6 +270,7 @@
 
     <section id="faq" class="bagian bagian--abu" aria-labelledby="judul-faq">
       <div class="wadah wadah--sempit">
+        <p class="label-atas">Sering ditanya</p>
         <h2 id="judul-faq">FAQ</h2>
         <details>
           <summary>Kenapa harus bayar muka?</summary>
@@ -209,7 +303,13 @@
       <p><span data-usaha="nama">Angkutinaja</span> · <span data-usaha="jam">Setiap hari, 07.00–21.00 WIB</span></p>
       <!-- TODO: nomor WhatsApp diambil dari data/usaha.json -->
       <p><a id="link-wa-kaki" class="tombol tombol--wa" href="https://wa.me/6281200000000" target="_blank" rel="noopener">Chat WhatsApp</a></p>
-      <p class="kecil">Melayani area Kota Semarang.</p>
+      <h3 class="kaki__subjudul">Area layanan di Kota Semarang</h3>
+      <ul class="daftar-area">
+        <li>Tembalang</li><li>Banyumanik</li><li>Gunungpati</li><li>Semarang Tengah</li>
+        <li>Semarang Selatan</li><li>Semarang Utara</li><li>Semarang Timur</li><li>Semarang Barat</li>
+        <li>Candisari</li><li>Gajahmungkur</li><li>Pedurungan</li><li>Gayamsari</li>
+        <li>Genuk</li><li>Tugu</li><li>Ngaliyan</li><li>Mijen</li>
+      </ul>
     </div>
   </footer>
 

@@ -97,7 +97,8 @@ function renderHarga() {
     $('#tabel-ukuran').append(tr);
 
     const label = document.createElement('label');
-    label.innerHTML = '<input type="radio" name="ukuran" required><span><strong></strong><small></small></span>';
+    label.innerHTML = '<input type="radio" name="ukuran" required><span class="ikon-ukuran" aria-hidden="true"></span><span><strong></strong><small></small></span>';
+    label.dataset.ukuran = kode;
     label.querySelector('input').value = kode;
     label.querySelector('strong').textContent = `${u.label} – ${rupiah(u.harga_dasar)}`;
     label.querySelector('small').textContent = u.keterangan;
