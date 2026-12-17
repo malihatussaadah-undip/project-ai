@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niagaku</title>
+<style>
+:root{--bg:#eef3ff;--card:#fff;--ink:#14213d;--blue:#2447d8;--yellow:#ffd23f;--line:#c5d0ee}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1730;--card:#19244a;--ink:#eef2ff;--blue:#8aa2ff;--line:#34427a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Trebuchet MS",system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px}
+header b{font-size:1.3rem}
+#kuota{background:var(--yellow);color:#14213d;padding:6px 14px;border-radius:4px 20px 20px 4px;font-weight:bold}
+main{max-width:920px;margin:auto;padding:12px 20px 48px;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}
+h1{grid-column:1/-1;margin:8px 0 0;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.15}
+form,article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+label{display:block;margin-bottom:12px;font-weight:bold}
+input,select,textarea{width:100%;margin-top:4px;padding:10px;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:6px}
+select option{color:#14213d}
+button{font:inherit;font-weight:bold;cursor:pointer;border:0;border-radius:6px;padding:11px 16px;background:var(--blue);color:var(--card)}
+form button{width:100%}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+article{margin-bottom:12px}
+article h2{margin:0 0 6px;font-size:1rem}
+article p{white-space:pre-line;margin:0 0 12px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><b>Niagaku</b><span id="kuota"></span></header>
+<main>
+<h1>Isi data jualanmu, captionnya tinggal tempel.</h1>
+<form id="form">
+  <label>Nama produk<input id="nama" required placeholder="Keripik tempe Bu Sri"></label>
+  <label>Harga<input id="harga" required placeholder="Rp12.000"></label>
+  <label>Keunggulan<textarea id="unggul" required rows="3" placeholder="Renyah, tanpa pengawet"></textarea></label>
+  <label>Target pembeli<input id="target" placeholder="anak kos"></label>
+  <label>Gaya bahasa<select id="gaya"><option>Santai</option><option>Formal</option><option>Heboh</option></select></label>
+  <button id="buat">Buat caption</button>
+</form>
+<section id="hasil" aria-live="polite"><p>Hasil captionmu muncul di sini.</p></section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let kuota = 3;
+const tampilKuota = () => $('kuota').textContent = 'Sisa ' + kuota + 'x gratis';
+tampilKuota();
+
+// DATA CONTOH: nanti ganti fungsi ini dengan panggilan ke server AI
+function buatCaption(d){
+  const sapa = {Santai:'Halo kak!', Formal:'Kepada pelanggan yang terhormat,', Heboh:'STOP SCROLL DULU!'}[d.gaya];
+  const untuk = d.target ? `Cocok buat ${d.target}.` : '';
+  return [
+    ['Instagram', `${sapa}\n${d.nama}: ${d.unggul}. ${untuk}\nCuma ${d.harga}.\n#jualanonline #umkmindonesia`],
+    ['WhatsApp', `${sapa}\nReady ${d.nama}, ${d.harga}.\n${d.unggul}. ${untuk}\nBalas chat ini buat pesan ya.`],
+    ['TikTok', `${d.nama} cuma ${d.harga}? ${d.unggul}! #fyp #umkm`]
+  ];
+}
+
+$('form').onsubmit = e => {
+  e.preventDefault();
+  if (kuota < 1) return;
+  const d = {};
+  ['nama','harga','unggul','target','gaya'].forEach(k => d[k] = $(k).value.trim());
+  $('hasil').replaceChildren(...buatCaption(d).map(([judul, teks]) => {
+    const a = document.createElement('article');
+    const h = document.createElement('h2'), p = document.createElement('p'), b = document.createElement('button');
+    h.textContent = judul; p.textContent = teks; b.textContent = 'Salin';
+    b.onclick = () => navigator.clipboard.writeText(teks)
+      .then(() => b.textContent = 'Tersalin')
+      .catch(() => b.textContent = 'Gagal, salin manual');
+    a.append(h, p, b);
+    return a;
+  }));
+  kuota--; tampilKuota();
+  if (!kuota) { $('buat').textContent = 'Kuota habis (pembayaran menyusul)'; $('buat').disabled = true; }
+};
+</script>
+</body>
+</html>
