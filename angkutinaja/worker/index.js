@@ -55,9 +55,8 @@ async function rute(request, env, url, ctx) {
   }
   if (path === '/api/chat' && m === 'POST') {
     const ip = request.headers.get('CF-Connecting-IP') || 'tanpa-ip';
+    // Chatbot tanpa AI: isi chat pelanggan tidak dicatat.
     const hasil = await handleChat(body, env, buatPenawaran, ip);
-    // Hanya jumlah token yang dicatat, bukan isi chat pelanggan.
-    if (hasil.log) catatLog('CHAT', { token: hasil.log });
     return json(hasil.data, hasil.status);
   }
   // Semua rute di bawah ini butuh Supabase (login & database).

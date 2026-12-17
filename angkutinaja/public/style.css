@@ -605,6 +605,23 @@ details p { margin: .6rem 0 0; color: var(--warna-redup); }
 .chat__pesan--tunggu { align-self: flex-start; color: var(--warna-redup); font-style: italic; }
 .chat__pesan--info { align-self: flex-start; }
 .chat__pesan--galat { align-self: flex-start; background: #fdecea; color: var(--warna-galat); }
+.chat__pesan--info .tombol-teks { min-height: 36px; text-align: left; font-weight: 600; text-decoration: underline; }
+.chat__saran { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chat__chip {
+  min-height: 36px;
+  padding: .35rem .8rem;
+  border: 1px solid var(--warna-utama);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--warna-utama);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.chat__chip:hover { background: #e7f3ee; }
+.chat__chip:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
 .chat__form {
   display: flex;
   gap: .5rem;

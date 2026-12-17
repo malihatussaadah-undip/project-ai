@@ -19,7 +19,7 @@ public/
   akun.js           status login & menu akun, dipakai semua halaman
   style.css         satu layout cair untuk semua lebar layar
   app.js            form, tampilan harga, Midtrans Snap, tombol WhatsApp
-  chat.js           widget chat bantuan (AI)
+  chat.js           widget chat bantuan (tombol saran + kata kunci)
   data/harga.json   tabel harga (dibaca halaman DAN Worker)
   data/usaha.json   nama usaha, nomor WhatsApp, jam layanan
 worker/
@@ -31,7 +31,7 @@ worker/
   distance.js       estimasi jarak (diganti API jarak nanti)
   validate.js       validasi input di server
   midtrans.js       Snap, cek status, verifikasi notifikasi
-  chat.js           chatbot: panggil Claude, alat cek_harga & isi_formulir
+  chat.js           chatbot tanpa AI: kata kunci, cek harga resmi, saran ukuran
   data/mitra.json   persen bagi hasil default (RAHASIA, tidak di public/)
   data/area.json    koordinat kira-kira kecamatan di Semarang
 supabase/
@@ -120,28 +120,22 @@ Contoh: total Rp400.000, DP Rp200.000, sisa Rp200.000. Bagian mitra Rp280.000, j
 
 Admin menugaskan mitra per pesanan di `/admin.html`; bagi hasil tiap pesanan langsung tampil di sana. Mitra melihat bagiannya sendiri di `/mitra.html`.
 
-## Chatbot bantuan (AI)
+## Chatbot bantuan (tanpa AI, gratis)
 
-Tombol **Tanya kami** di pojok kanan bawah membuka chat yang dijawab Claude (model `claude-opus-5-5`, effort `low`) lewat SDK resmi `@anthropic-ai/sdk`. Chatbot bisa:
+Tombol **Tanya kami** di pojok kanan bawah membuka chat otomatis berbasis kata kunci dan tombol saran. Tidak memakai layanan AI, jadi tidak butuh API key dan tidak ada biaya. Chatbot bisa:
 
-1. Menyarankan ukuran barang dari daftar barang pelanggan.
-2. Mengecek harga dengan alat `cek_harga`, yang menjalankan perhitungan resmi yang sama dengan `/api/quote`. Claude tidak menghitung harga sendiri.
-3. Menjawab FAQ dari info yang ditulis di prompt (`worker/chat.js`, fungsi `buatPromptSistem`).
-4. Mengisi form pesan dengan alat `isi_formulir`. Pelanggan tetap mengecek form dan menekan **Bayar Muka** sendiri; checkout menghitung ulang semuanya di server.
+1. **Cek harga** dari rute yang diketik, misalnya "Tembalang ke Banyumanik sedang". Harga dihitung dengan perhitungan resmi yang sama dengan `/api/quote`. Tanpa ukuran, bot menampilkan harga ketiga ukuran.
+2. **Panduan ukuran** barang (Kecil / Sedang / Besar).
+3. **Menjawab FAQ**: cara bayar, akun, ganti jadwal/batal, area layanan, jam layanan, biaya tenaga angkut & lantai, kontak WhatsApp.
+4. **Mengisi form pesan** (asal, tujuan, ukuran) kalau pelanggan menekan tombol "Pakai rute & ukuran ini di form pesan". Pelanggan tetap melengkapi alamat dan menekan **Bayar Muka** sendiri; checkout menghitung ulang semuanya di server.
+
+Menambah atau mengubah jawaban: edit daftar `MAKSUD` (kata kunci) dan fungsi `jawabStatis()` di `worker/chat.js`. Angka harga dan nomor WhatsApp diambil otomatis dari `public/data/harga.json` dan `public/data/usaha.json`.
 
 Batasan keamanan:
 
-- `ANTHROPIC_API_KEY` hanya ada di server sebagai secret. Browser tidak pernah melihatnya.
-- Claude tidak menerima data `mitra.json`, bagi hasil, atau akses pembayaran.
-- Browser hanya boleh mengirim riwayat berupa teks (maksimal 12 pesan, 500 karakter per pesan). Blok alat dari browser dibuang.
-- Maksimal 4 panggilan alat per balasan dan 30 pesan per 10 menit per IP. Pembatas ini disimpan di memori Worker, jadi sifatnya kira-kira. Untuk perlindungan yang lebih kuat, tambahkan aturan **Rate limiting** di Cloudflare dashboard untuk path `/api/chat`.
-- Kalau filter keamanan Claude keliru menolak pesan, API otomatis mencoba ulang di model cadangan (`fallbacks: "default"`, beta `server-side-fallback-2026-07-01`). Penolakan yang tetap terjadi dijawab dengan pesan sopan.
-- Isi chat tidak dicatat. Log `CHAT` hanya berisi jumlah token, untuk memantau biaya.
-- Di bawah kotak chat ada keterangan bahwa pesan diproses oleh Anthropic.
-
-Biaya kira-kira Rp1.000–3.000 per percakapan pendek (sekitar 6 pertanyaan). Ini perkiraan; pantau angka sebenarnya dari log `CHAT` dan dashboard [platform.claude.com](https://platform.claude.com). Untuk versi yang jauh lebih hemat, ganti `MODEL_CHAT` di `worker/chat.js` menjadi `claude-haiku-5-5` dan hapus baris `betas` dan `fallbacks` (fitur cadangan itu tidak tersedia untuk Haiku).
-
-Kalau `ANTHROPIC_API_KEY` belum diisi, website tetap jalan; chat hanya menjawab "Chat belum aktif".
+- Bot tidak punya akses ke data mitra, bagi hasil, pesanan, atau pembayaran.
+- Browser hanya mengirim riwayat teks (maksimal 12 pesan, 500 karakter per pesan). Maksimal 60 pesan per 10 menit per IP (pembatas di memori Worker, sifatnya kira-kira).
+- Isi chat tidak dicatat.
 
 ## Pencatatan pesanan
 
@@ -161,14 +155,14 @@ Isi `.dev.vars` (file ini di-ignore git, **jangan di-commit**):
 ```
 MIDTRANS_SERVER_KEY=SB-Mid-server-xxxxxxxx
 MIDTRANS_CLIENT_KEY=SB-Mid-client-xxxxxxxx
+MIDTRANS_SIGNATURE_KEY=signature-secret-key-dari-dashboard-baru
 MIDTRANS_IS_PRODUCTION=false
-ANTHROPIC_API_KEY=sk-ant-xxxxxxxx
 SUPABASE_URL=https://xxxxxxxx.supabase.co
 SUPABASE_ANON_KEY=kunci-anon-atau-publishable
 SUPABASE_SERVICE_ROLE_KEY=kunci-service-role-atau-secret
 ```
 
-Key sandbox ada di [dashboard.sandbox.midtrans.com](https://dashboard.sandbox.midtrans.com) → Settings → Access Keys. API key Claude dibuat di [platform.claude.com](https://platform.claude.com) → API Keys. Akun ini terpisah dari akun claude.ai dan butuh saldo (Billing).
+Key sandbox ada di [dashboard.sandbox.midtrans.com](https://dashboard.sandbox.midtrans.com) → Settings → Access Keys. Di dashboard versi baru, server key dibuat lewat **Generate server key** (izin: Snap Checkout = Write, Core API = Read), dan notifikasi pembayaran ditandatangani dengan **Signature Secret Key** (isi ke `MIDTRANS_SIGNATURE_KEY`).
 
 ```bash
 npm run dev      # http://localhost:8787
@@ -189,7 +183,7 @@ Agar log `PESANAN_LUNAS` muncul, set **Payment Notification URL** di dashboard M
 npx wrangler login
 npx wrangler secret put MIDTRANS_SERVER_KEY
 npx wrangler secret put MIDTRANS_CLIENT_KEY
-npx wrangler secret put ANTHROPIC_API_KEY
+npx wrangler secret put MIDTRANS_SIGNATURE_KEY   # dashboard Midtrans baru: "Signature Secret Key"
 npx wrangler secret put SUPABASE_URL
 npx wrangler secret put SUPABASE_ANON_KEY
 npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
@@ -228,7 +222,7 @@ Lalu jalankan `npx wrangler secret put GOOGLE_MAPS_API_KEY` dan tambahkan namany
 | --- | --- | --- |
 | GET | `/api/config` | Client key Midtrans + URL snap.js |
 | POST | `/api/quote` | `{asal, tujuan, ukuran, tenaga, lantai}` → jarak + rincian harga |
-| POST | `/api/chat` | `{pesan: [{peran, teks}]}` → `{balasan, isi_form}` |
+| POST | `/api/chat` | `{pesan: [{peran, teks}]}` → `{balasan, saran, isi_form}` |
 | POST | `/api/midtrans/notification` | Webhook Midtrans (signature + nominal diverifikasi) |
 | GET | `/api/akun` | `{masuk, akun?: {email, nama, whatsapp, peran}}` |
 | POST | `/api/auth/daftar` | `{nama, whatsapp, email, sandi}` → `{akun}` atau `{perlu_konfirmasi}` |
@@ -248,17 +242,17 @@ Lalu jalankan `npx wrangler secret put GOOGLE_MAPS_API_KEY` dan tambahkan namany
 
 ## TODO yang harus diisi pemilik
 
-- [ ] Nama usaha, nomor WhatsApp, jam layanan: `public/data/usaha.json`
+- [x] Nama usaha, nomor WhatsApp, jam layanan: `public/data/usaha.json`
 - [ ] Harga dasar, tarif per km, batas km, tarif tenaga angkut, tarif lantai, persen bayar muka: `public/data/harga.json`
 - [ ] Persentase bagi hasil default: `worker/data/mitra.json` (mitra didaftarkan lewat halaman admin)
-- [ ] Project Supabase: jalankan `supabase/schema.sql`, atur Site URL & Redirect URLs, isi 3 secret `SUPABASE_*`
+- [x] Project Supabase: jalankan `supabase/schema.sql`, atur Site URL & Redirect URLs, isi 3 secret `SUPABASE_*`
 - [ ] Jadikan akunmu admin (SQL di bagian "Menyiapkan Supabase")
 - [ ] SMTP sendiri di Supabase sebelum ramai (email bawaan dibatasi per jam)
 - [ ] Verifikasi koordinat dan alias area: `worker/data/area.json`
 - [ ] Kebijakan ganti jadwal/pembatalan di FAQ: `public/index.html`
-- [ ] Midtrans server key & client key (sandbox lalu production) sebagai secret
-- [ ] `ANTHROPIC_API_KEY` sebagai secret (untuk chatbot)
-- [ ] Panduan memilih ukuran barang di prompt chatbot: `worker/chat.js` (contoh isi kamar per ukuran masih perkiraan)
+- [x] Midtrans server key, client key & signature secret key (sandbox) sebagai secret
+- [ ] Midtrans production (kalau website go-live)
+- [ ] Panduan memilih ukuran barang di chatbot: `worker/chat.js`, fungsi `jawabUkuran()` (contoh isi kamar per ukuran masih perkiraan)
 
 ## Tahap berikutnya (opsional)
 

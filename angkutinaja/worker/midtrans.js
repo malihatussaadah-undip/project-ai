@@ -57,9 +57,16 @@ async function sha512Hex(teks) {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-/** Verifikasi signature_key notifikasi: SHA512(order_id + status_code + gross_amount + server_key). */
+/**
+ * Verifikasi signature_key notifikasi: SHA512(order_id + status_code + gross_amount + kunci).
+ * Dashboard Midtrans versi baru memakai "Signature Secret Key" terpisah (MIDTRANS_SIGNATURE_KEY);
+ * akun lama memakai server key. Keduanya dicoba, keduanya secret di server.
+ */
 export async function verifikasiNotifikasi(env, n) {
-  if (!n || !n.signature_key || !n.order_id) return false;
-  const hitung = await sha512Hex(`${n.order_id}${n.status_code}${n.gross_amount}${env.MIDTRANS_SERVER_KEY}`);
-  return hitung === n.signature_key;
+  if (!n || typeof n.signature_key !== 'string' || !n.order_id) return false;
+  const kunci = [env.MIDTRANS_SIGNATURE_KEY, env.MIDTRANS_SERVER_KEY].filter(Boolean);
+  for (const k of kunci) {
+    if ((await sha512Hex(`${n.order_id}${n.status_code}${n.gross_amount}${k}`)) === n.signature_key.toLowerCase()) return true;
+  }
+  return false;
 }
