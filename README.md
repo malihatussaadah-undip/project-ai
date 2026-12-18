@@ -8,5 +8,5 @@ Kumpulan proyek UAS Kecerdasan Buatan.
 | Eventify Campus | Tiara Putri Widhanti | [https://eventify-campus-two.vercel.app](https://eventify-campus-two.vercel.app) | [eventify-campus](eventify-campus) |
 | Responly | Mei Altafi Nur | [https://responly.vercel.app](https://responly.vercel.app) | [responly2](responly2) |
 | Angkutinaja | Fathir Atala Fayoldi | [https://angkutinaja.fathiratalafayoldi.workers.dev](https://angkutinaja.fathiratalafayoldi.workers.dev) | [angkutinaja](angkutinaja) |
-| Raihin | Pasya Oktavianisa | [https://raihin.vercel.app/](https://raihin.vercel.app/) | [raihin](raihin) |
+| Raihin | Pasya Oktavianisa | [https://raihin.vercel.app/](https://raihin.vercel.app/)(Winning Product) | [raihin](raihin) |
 
