@@ -24,8 +24,8 @@
   Buat proyek penelitian, kirim undangan ke kandidat, dan perbarui status partisipasi (*Invited*, *Accepted*, *Completed*, *Declined*) dalam satu tempat.
 - **Dashboard Analitik Real-Time**  
   Pantau persentase pencapaian target responden dan distribusi demografi secara visual.
-- **Sistem Paket Fleksibel**  
-  Mendukung berbagai skala riset, mulai dari individu hingga tim riset.
+- **Sistem Paket & Pembayaran QRIS**  
+  Mendukung berbagai skala riset (Free, Pro, Research Team) lengkap dengan pembayaran QRIS dan konfirmasi langsung via WhatsApp.
 
 ---
 
@@ -55,6 +55,7 @@ responly2/
 ├── index.html      # Halaman utama (landing page, pricing, dan tampilan aplikasi)
 ├── style.css       # Styling, layout responsif, dan komponen UI
 ├── script.js       # Logika interaktif, data responden, AI assistant, dan manajemen paket
+├── qris.jpg        # Gambar QRIS untuk pembayaran paket berbayar
 └── README.md       # Dokumentasi proyek
 ```
 
