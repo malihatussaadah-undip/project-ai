@@ -1006,18 +1006,23 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 }
 
 @media (max-width: 720px) {
-  html, body { overflow-x: hidden; }
-  .container { padding: 0 16px; }
+  html, body { overflow-x: hidden; max-width: 100%; }
+  .container { padding: 0 16px; width: 100%; max-width: 100%; }
   .nav-links, .nav-actions .btn { display: none; }
   .mobile-nav-toggle { display: inline-flex; }
 
   /* Hero & Landing Sections */
-  .hero-section { padding: 40px 0 48px; }
-  .hero-title { font-size: 2rem; line-height: 1.2; }
-  .hero-desc { font-size: 0.96rem; }
+  .hero-section { padding: 36px 0 48px; }
+  .hero-grid > *, .hero-copy, .hero-visual { min-width: 0; max-width: 100%; }
+  .hero-badge { max-width: 100%; white-space: normal; font-size: 0.78rem; line-height: 1.4; }
+  .hero-title { font-size: 1.85rem; line-height: 1.22; word-wrap: break-word; }
+  .hero-desc { font-size: 0.95rem; word-wrap: break-word; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .hero-actions .btn { width: 100%; justify-content: center; }
   .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .preview-card, .dashboard-preview { width: 100%; max-width: 100%; min-width: 0; overflow: hidden; }
+  .preview-header, .preview-top { flex-wrap: wrap; gap: 8px; }
+  .preview-row { flex-wrap: wrap; gap: 8px; }
   .section-block { padding: 52px 0; }
   .section-title { font-size: 1.65rem; }
   .pricing-card.featured { transform: none; }
